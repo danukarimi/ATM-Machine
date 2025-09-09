@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Machine</title>
+    <!-- CSS File -->
+    <link rel="stylesheet" href="./style.css">
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+</head>
+<body>
+    <div class="atm-box">
+    <h2>ATM Machine</h2>
+    <input type="number" id="amountInput" placeholder="Enter Withdrawal Amount"class="form-control">
+    <select id="fastWithdraw" class="form-control">
+      <option value="">-- Fast Withdraw --</option>
+      <option value="1000">$1000</option>
+      <option value="2000">$2000</option>
+      <option value="5000">$5000</option>
+      <option value="10000">$10000</option>
+    </select>
+    <br>
+    <button onclick="withdraw()">Withdraw</button>
+    <div id="result" class="result"></div>
+  </div>
+
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+  
+  <script>
+    function withdraw() {
+      var amount = document.getElementById("amountInput").value;
+      var fastAmount = document.getElementById("fastWithdraw").value;
+
+      if (fastAmount) {
+        amount = fastAmount;
+        document.getElementById("amountInput").value = amount;
+      }
+
+      amount = parseInt(amount);
+      if (isNaN(amount) || amount <= 0) {
+        document.getElementById("result").innerHTML = "⚠ Please enter a valid amount!";
+        return;
+      }
+
+      let resultText = `<strong>Withdrawal Amount: $${amount}</strong><br><br>`;
+
+      // 5000 note
+      if (amount >= 5000) {
+        var note5000 = parseInt(amount / 5000);
+        resultText += `$5000 x ${note5000}<br>`;
+        amount = amount % 5000;
+      }
+
+      // 1000 note
+      if (amount >= 1000) {
+        var note1000 = parseInt(amount / 1000);
+        resultText += `$1000 x ${note1000}<br>`;
+        amount = amount % 1000;
+      }
+
+      // 500 note
+      if (amount >= 500) {
+        var note500 = parseInt(amount / 500);
+        resultText += `$500 x ${note500}<br>`;
+        amount = amount % 500;
+      }
+
+      // 100 note
+      if (amount >= 100) {
+        var note100 = parseInt(amount / 100);
+        resultText += `$100 x ${note100}<br>`;
+        amount = amount % 100;
+      }
+
+      // 50 note
+      if (amount >= 50) {
+        var note50 = parseInt(amount / 50);
+        resultText += `$50 x ${note50}<br>`;
+        amount = amount % 50;
+      }
+
+      // 20 note
+      if (amount >= 20) {
+        var note20 = parseInt(amount / 20);
+        resultText += `$20 x ${note20}<br>`;
+        amount = amount % 20;
+      }
+
+      // 10 note
+      if (amount >= 10) {
+        var note10 = parseInt(amount / 10);
+        resultText += `$10 x ${note10}<br>`;
+        amount = amount % 10;
+      }
+
+      // Agar kuch bacha toh error
+      if (amount > 0) {
+        resultText += `<br>⚠ Cannot dispense remaining $${amount}`;
+      }
+
+      document.getElementById("result").innerHTML = resultText;
+    }
+  </script>
+
+
+</body>
+</html>
